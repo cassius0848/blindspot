@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="Blindspot interactive diff impact graph and code diff drawer preview">
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#27272A" opacity="0.75" />
+    </pattern>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748B" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#10B981" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#F43F5E" />
+    </marker>
+    <clipPath id="frame-clip">
+      <rect x="2" y="2" width="1116" height="516" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <!-- Main Dark Canvas -->
+    <rect x="2" y="2" width="1116" height="516" fill="#09090B" />
+    <rect x="2" y="48" width="738" height="470" fill="url(#dot-grid)" />
+
+    <!-- Right Slide-over Diff Drawer Background -->
+    <rect x="740" y="48" width="378" height="470" fill="#0E0E12" />
+    <line x1="740" y1="2" x2="740" y2="518" stroke="#27272A" stroke-width="1" />
+
+    <!-- Top Telemetry Bar -->
+    <rect x="2" y="2" width="1116" height="46" fill="#111114" />
+    <line x1="2" y1="48" x2="1118" y2="48" stroke="#27272A" stroke-width="1" />
+
+    <!-- Window Controls -->
+    <circle cx="24" cy="25" r="4.5" fill="#27272A" />
+    <circle cx="40" cy="25" r="4.5" fill="#27272A" />
+    <circle cx="56" cy="25" r="4.5" fill="#27272A" />
+
+    <!-- Top Bar Titles -->
+    <text x="78" y="29" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.8">BLINDSPOT</text>
+    <rect x="164" y="15" width="212" height="20" rx="5" fill="#18181B" stroke="#27272A" stroke-width="1" />
+    <circle cx="176" cy="25" r="3.5" fill="#10B981" />
+    <text x="186" y="29" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">watch: uncommitted git diff</text>
+
+    <text x="530" y="29" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">5 nodes · 1-hop blast radius</text>
+    <text x="758" y="29" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">DIFF DRAWER · verifyToken.ts</text>
+
+    <!-- Column Headers on Graph Canvas -->
+    <text x="36" y="84" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1">1-HOP CALLERS (UPSTREAM)</text>
+    <text x="284" y="84" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1">CHANGED TARGET</text>
+    <text x="542" y="84" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="1">1-HOP CALLEES (DOWNSTREAM)</text>
+
+    <!-- Directed Edges -->
+    <!-- U1 -> M1 -->
+    <path d="M 236 164 C 258 164, 258 232, 278 232" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)" opacity="0.65" />
+    <!-- U2 -> M1 (Highlighted Active Call Chain) -->
+    <path d="M 236 320 C 260 320, 260 256, 278 256" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+    <!-- M1 -> D1 (Added Callee) -->
+    <path d="M 500 232 C 520 232, 520 164, 538 164" fill="none" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-emerald)" />
+    <!-- M1 -> D2 (Deleted Callee) -->
+    <path d="M 500 256 C 520 256, 520 320, 538 320" fill="none" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-rose)" opacity="0.85" />
+
+    <!-- Node U1: Untouched 1-Hop Caller (Dimmed) -->
+    <g opacity="0.72">
+      <rect x="36" y="120" width="200" height="88" rx="10" fill="#111318" stroke="#334155" stroke-width="1.2" />
+      <rect x="48" y="132" width="118" height="18" rx="4" fill="#1E293B" />
+      <text x="55" y="144" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600">IMPACTED · 1-HOP</text>
+      <text x="48" y="171" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">requireSession()</text>
+      <text x="48" y="191" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">src/middleware/guard.ts</text>
+    </g>
+
+    <!-- Node U2: Untouched 1-Hop Caller (Highlighted Blind Spot!) -->
+    <g>
+      <rect x="34" y="274" width="204" height="92" rx="11" fill="#38BDF8" opacity="0.08" />
+      <rect x="36" y="276" width="200" height="88" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6" />
+      <rect x="48" y="288" width="144" height="18" rx="4" fill="#0C4A6E" />
+      <text x="55" y="300" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">UNTOUCHED CALLER ⚠</text>
+      <text x="48" y="327" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">checkoutHandler()</text>
+      <text x="48" y="347" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">src/routes/billing.ts</text>
+    </g>
+
+    <!-- Node M1: Selected Modified Target (Amber) -->
+    <g>
+      <rect x="278" y="184" width="224" height="120" rx="12" fill="#F59E0B" opacity="0.09" />
+      <rect x="282" y="188" width="216" height="112" rx="10" fill="#17130B" stroke="#F59E0B" stroke-width="2" />
+      <rect x="296" y="201" width="112" height="18" rx="4" fill="#451A03" />
+      <text x="303" y="213" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">MODIFIED · +5 -2</text>
+      <circle cx="480" cy="210" r="4" fill="#F59E0B" />
+      <text x="296" y="242" fill="#FEF3C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">verifyToken()</text>
+      <text x="296" y="261" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">src/auth/verifyToken.ts</text>
+      <text x="296" y="283" fill="#D4D4D8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Returns claim object instead of userId</text>
+    </g>
+
+    <!-- Node D1: Added Downstream Helper (Emerald) -->
+    <g>
+      <rect x="542" y="120" width="174" height="88" rx="10" fill="#0A1813" stroke="#10B981" stroke-width="1.5" />
+      <rect x="554" y="132" width="84" height="18" rx="4" fill="#064E3B" />
+      <text x="561" y="144" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">ADDED · +18</text>
+      <text x="554" y="171" fill="#ECFDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">validateAud()</text>
+      <text x="554" y="191" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" opacity="0.8">src/auth/claims.ts</text>
+    </g>
+
+    <!-- Node D2: Deleted Legacy Helper (Rose) -->
+    <g>
+      <rect x="542" y="276" width="174" height="88" rx="10" fill="#190D11" stroke="#F43F5E" stroke-width="1.4" stroke-dasharray="5 3" />
+      <rect x="554" y="288" width="94" height="18" rx="4" fill="#4C0519" />
+      <text x="561" y="300" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">DELETED · -14</text>
+      <text x="554" y="327" fill="#FECDD3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" text-decoration="line-through">legacyDecode()</text>
+      <text x="554" y="347" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" opacity="0.75">src/auth/legacy.ts</text>
+    </g>
+
+    <!-- Bottom Legend Bar -->
+    <rect x="36" y="458" width="680" height="38" rx="8" fill="#111114" stroke="#27272A" stroke-width="1" />
+    <circle cx="56" cy="477" r="4.5" fill="#10B981" />
+    <text x="67" y="481" fill="#D4D4D8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Added</text>
+
+    <circle cx="122" cy="477" r="4.5" fill="#F59E0B" />
+    <text x="133" y="481" fill="#D4D4D8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Modified</text>
+
+    <circle cx="202" cy="477" r="4.5" fill="#F43F5E" />
+    <text x="213" y="481" fill="#D4D4D8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Deleted</text>
+
+    <circle cx="276" cy="477" r="4.5" fill="#38BDF8" />
+    <text x="287" y="481" fill="#D4D4D8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">1-Hop Impacted Neighbor</text>
+
+    <text x="518" y="481" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">92 untouched files hidden</text>
+
+    <!-- Right Drawer Content -->
+    <text x="758" y="80" fill="#F4F4F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">verifyToken(raw: string)</text>
+    <text x="758" y="99" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">src/auth/verifyToken.ts · Lines 14–22</text>
+
+    <!-- Code Diff Viewer Box -->
+    <rect x="756" y="116" width="346" height="278" rx="8" fill="#09090B" stroke="#27272A" stroke-width="1" />
+
+    <!-- Hunk Header -->
+    <rect x="757" y="117" width="344" height="26" rx="7" fill="#141418" />
+    <text x="768" y="134" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">@@ -14,6 +14,9 @@ export function verifyToken</text>
+
+    <!-- Code Lines -->
+    <text x="768" y="162" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">14   export function verifyToken(raw: string) {</text>
+
+    <!-- Deleted Lines -->
+    <rect x="757" y="172" width="344" height="22" fill="#2A1217" />
+    <text x="768" y="187" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">-    const data = legacyDecode(raw);</text>
+
+    <rect x="757" y="194" width="344" height="22" fill="#2A1217" />
+    <text x="768" y="209" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">-    return data.userId;</text>
+
+    <!-- Added Lines -->
+    <rect x="757" y="218" width="344" height="22" fill="#0B251C" />
+    <text x="768" y="233" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">+    const claims = jwtVerify(raw);</text>
+
+    <rect x="757" y="240" width="344" height="22" fill="#0B251C" />
+    <text x="768" y="255" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">+    validateAud(claims, "billing-v2");</text>
+
+    <rect x="757" y="262" width="344" height="22" fill="#0B251C" />
+    <text x="768" y="277" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">+    return {</text>
+
+    <rect x="757" y="284" width="344" height="22" fill="#0B251C" />
+    <text x="768" y="299" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">+      id: claims.sub,</text>
+
+    <rect x="757" y="306" width="344" height="22" fill="#0B251C" />
+    <text x="768" y="321" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">+      aud: claims.aud</text>
+
+    <rect x="757" y="328" width="344" height="22" fill="#0B251C" />
+    <text x="768" y="343" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">+    };</text>
+
+    <text x="768" y="370" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">22   }</text>
+
+    <!-- Blind Spot Insight Card -->
+    <rect x="756" y="410" width="346" height="86" rx="8" fill="#0F172A" stroke="#1E3A8A" stroke-width="1.2" />
+    <text x="770" y="432" fill="#38BDF8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700">Upstream Blind Spot Surfaced</text>
+    <text x="770" y="453" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">billing.ts → checkoutHandler()</text>
+    <text x="770" y="472" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Untouched in git diff, but directly calls</text>
+    <text x="770" y="487" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">verifyToken() whose return shape changed.</text>
+  </g>
+
+  <!-- Crisp 1px Outer Border -->
+  <rect x="2" y="2" width="1116" height="516" rx="14" fill="none" stroke="#27272A" stroke-width="1.5" />
+</svg>
